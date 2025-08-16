@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cylinder Area Calculator</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    }
+    h2 {
+      color: #222;
+      background: #fff;
+      padding: 15px 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      margin-bottom: 25px;
+    }
+    button {
+      padding: 12px 28px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #4a90e2;
+      color: #fff;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: #357abd;
+      transform: scale(1.05);
+    }
+    #result {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      background: #fff;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      min-width: 280px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Prompt Calculator (Cylinder Area)</h2>
+  <button onclick="calcCylinder()">Start</button>
+  <div id="result"></div>
+
+  <script>
+    function calcCylinder() {
+      var r = parseFloat(prompt("Enter the radius of the cylinder:"));
+      var h = parseFloat(prompt("Enter the height of the cylinder:"));
+      
+      // Formula: Total Surface Area = 2πr(h + r)
+      var area = 2 * Math.PI * r * (h + r);
+      
+      document.getElementById("result").innerText =
+        "Surface Area of Cylinder = " + area.toFixed(2);
+    }
+  </script>
+</body>
+</html>
